@@ -59,6 +59,46 @@ This project is built with:
 - React
 - shadcn-ui
 - Tailwind CSS
+- FastAPI (Backend)
+- Qdrant (Vector Database)
+
+## Backend Setup (Qdrant Integration)
+
+The frontend connects to a FastAPI backend that queries your Qdrant vector database.
+
+### 1. Set up the backend:
+
+```sh
+# Navigate to backend directory
+cd backend
+
+# Install Python dependencies
+pip install -r requirements.txt
+
+# Set environment variables (or create a .env file)
+export QDRANT_URL="http://localhost:6333"  # or your Qdrant Cloud URL
+export QDRANT_API_KEY="your-api-key"       # if using Qdrant Cloud
+export QDRANT_COLLECTION="tahoe_drug_signatures-jannik"
+export TARGET_CELL_LINE="CVCL_0023"
+
+# Run the backend server
+python main.py
+# Or with uvicorn: uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+
+The backend will run on `http://localhost:8000` by default.
+
+### 2. Start the frontend:
+
+```sh
+# In the project root directory
+npm install
+npm run dev
+```
+
+The frontend will automatically connect to the backend at `http://127.0.0.1:8000`.
+
+See `backend/README.md` for more details on the API endpoints.
 
 ## How can I deploy this project?
 
